@@ -1,0 +1,17 @@
+{
+  "workspace_url": "https://YOUR_WORKSPACE.slack.com",
+  "slack_user_id": "UXXXXXXXX",
+  "channels": [
+    {
+      "id": "CXXXXXXXX",
+      "name": "general",
+      "filter": "all",
+      "_filter_options": "all | mentions | keywords | threads_i_participate",
+      "keywords": []
+    }
+  ],
+  "include_dms": false,
+  "include_group_dms": false,
+  "global_keywords": [],
+  "message_preview_length": 200
+}

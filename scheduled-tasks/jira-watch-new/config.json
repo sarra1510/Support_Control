@@ -1,0 +1,9 @@
+{
+  "dashboard_urls": [
+    "https://YOUR_JIRA_INSTANCE.atlassian.net/jira/dashboards/DASHBOARD_ID"
+  ],
+  "jira_user_id": "YOUR_JIRA_USER_ID",
+  "ticket_filter": "all",
+  "_ticket_filter_options": "all | assigned_to_me | created_by_me | mentioned",
+  "jira_base_url": "https://YOUR_JIRA_INSTANCE.atlassian.net"
+}

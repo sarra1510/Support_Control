@@ -1,0 +1,14 @@
+{
+  "scheduledTasks": [
+    {
+      "name": "Surveillance JIRA",
+      "prompt": "Lis le fichier ~/.claude/scheduled-tasks/jira-watch-new/SKILL.md et exécute toutes les instructions qu'il contient, dans l'ordre.",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "name": "Surveillance Slack",
+      "prompt": "Lis le fichier ~/.claude/scheduled-tasks/slack-watch/SKILL.md et exécute toutes les instructions qu'il contient, dans l'ordre.",
+      "schedule": "*/30 * * * *"
+    }
+  ]
+}

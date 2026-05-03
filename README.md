@@ -27,6 +27,8 @@ Utilise l'**API Web Slack** via curl avec un User Token.
 ## Structure du dépôt
 
 ```
+.claude/
+└── settings.json         ← Configuration des tâches planifiées (à copier dans ~/.claude/)
 scheduled-tasks/
 ├── jira-watch-new/
 │   ├── SKILL.md          ← Prompt principal du skill (lu par Claude)
@@ -72,9 +74,34 @@ nano ~/.claude/scheduled-tasks/slack-watch/config.json
 chmod +x ~/.claude/scheduled-tasks/jira-watch-new/*.sh
 chmod +x ~/.claude/scheduled-tasks/slack-watch/*.sh
 
-# 6. Ajouter les tâches planifiées dans Claude Code Desktop
-#    Settings → Scheduled Tasks → Add Task → choisir le skill
+# 6. Enregistrer les tâches planifiées via settings.json
+cp .claude/settings.json ~/.claude/settings.json
 ```
+
+> **Note :** Le fichier `.claude/settings.json` à la racine du dépôt contient déjà les deux tâches préconfigurées. Si tu as déjà un `~/.claude/settings.json`, fusionne manuellement le bloc `"scheduledTasks"` plutôt que de l'écraser.
+
+### Configuration manuelle de `~/.claude/settings.json`
+
+Si tu préfères configurer manuellement, ajoute ce bloc dans ton `~/.claude/settings.json` :
+
+```json
+{
+  "scheduledTasks": [
+    {
+      "name": "Surveillance JIRA",
+      "prompt": "Lis le fichier ~/.claude/scheduled-tasks/jira-watch-new/SKILL.md et exécute toutes les instructions qu'il contient, dans l'ordre.",
+      "schedule": "*/30 * * * *"
+    },
+    {
+      "name": "Surveillance Slack",
+      "prompt": "Lis le fichier ~/.claude/scheduled-tasks/slack-watch/SKILL.md et exécute toutes les instructions qu'il contient, dans l'ordre.",
+      "schedule": "*/30 * * * *"
+    }
+  ]
+}
+```
+
+> **`schedule`** utilise la syntaxe cron standard : `*/30 * * * *` = toutes les 30 minutes.
 
 ---
 

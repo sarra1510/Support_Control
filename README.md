@@ -58,23 +58,32 @@ scheduled-tasks/
 git clone https://github.com/sarra1510/Support_Control.git
 cd Support_Control
 
-# 2. Copie les skills dans Claude Code Desktop
-cp -r scheduled-tasks/jira-watch-new ~/.claude/scheduled-tasks/
-cp -r scheduled-tasks/slack-watch ~/.claude/scheduled-tasks/
+# 2. Crée le dossier cible si nécessaire
+mkdir -p ~/.claude/scheduled-tasks/
 
-# 3. Configure JIRA
+# 3. Copie les skills (sans écraser si le dossier existe déjà)
+cp -rn scheduled-tasks/jira-watch-new ~/.claude/scheduled-tasks/
+cp -rn scheduled-tasks/slack-watch ~/.claude/scheduled-tasks/
+```
+
+> **⚠️ Si le dossier existe déjà :** `cp -rn` ne remplace jamais les fichiers existants.  
+> Si tu veux forcer la mise à jour d'un skill, supprime d'abord l'ancien dossier :  
+> `rm -rf ~/.claude/scheduled-tasks/jira-watch-new && cp -r scheduled-tasks/jira-watch-new ~/.claude/scheduled-tasks/`
+
+```bash
+# 4. Configure JIRA
 nano ~/.claude/scheduled-tasks/jira-watch-new/config.json
 
-# 4. Configure Slack
+# 5. Configure Slack
 cp ~/.claude/scheduled-tasks/slack-watch/.env.example ~/.claude/scheduled-tasks/slack-watch/.env
 nano ~/.claude/scheduled-tasks/slack-watch/.env
 nano ~/.claude/scheduled-tasks/slack-watch/config.json
 
-# 5. Rendre les scripts exécutables
+# 6. Rendre les scripts exécutables
 chmod +x ~/.claude/scheduled-tasks/jira-watch-new/*.sh
 chmod +x ~/.claude/scheduled-tasks/slack-watch/*.sh
 
-# 6. Enregistrer les tâches planifiées via settings.json
+# 7. Enregistrer les tâches planifiées via settings.json
 cp .claude/settings.json ~/.claude/settings.json
 ```
 
